@@ -1,0 +1,32 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>CSP leak repro</title>
+<style>
+	select,
+	::picker(select) {
+		appearance: base-select;
+	}
+	select {
+		font-size: 24px;
+		min-width: 120px;
+	}
+	option img {
+		width: 20px;
+		height: 20px;
+		vertical-align: middle;
+	}
+</style>
+
+<p>
+	The page CSP is <code>img-src 'none'</code>, so no request to
+	<code>/leak</code> should ever reach the server.
+</p>
+<p>Focus the box below and type a letter, e.g. <kbd>b</kbd>. Watch the server log.</p>
+
+<select autofocus>
+	<button><selectedcontent></selectedcontent></button>
+	<option value="a"><img loading="lazy" src="/leak?c=a" alt="" />a</option>
+	<option value="b"><img loading="lazy" src="/leak?c=b" alt="" />b</option>
+	<option value="c"><img loading="lazy" src="/leak?c=c" alt="" />c</option>
+	<option value="d"><img loading="lazy" src="/leak?c=d" alt="" />d</option>
+</select>
